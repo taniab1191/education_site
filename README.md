@@ -1,102 +1,134 @@
-# Піксельна школа (Pixel School)
+# Піксельна школа
 
-A retro pixel-art educational web game. All UI text is in Ukrainian.
-Version 0.1 ships one playable mini-game, **Ділення в стовпчик** (long division
-in the German "schriftliche Division" style). Locked slots in the hub are ready
-for future mini-games.
+Освітня вебгра в стилі ретро-піксель-арт. Увесь інтерфейс українською.
+Перша міні-гра — **Ділення в стовпчик** у німецькому записі (Schriftliche Division):
+`744 : 6 = 124`, `17 : 5 = 3 Rest 2`. Інші міні-ігри показані в хабі як заблоковані слоти «Незабаром».
 
-## Run
+## Структура
 
-```bash
-npm install
+```
+index.html               точка входу Vite + сторінка-заглушка в <noscript> (без JavaScript)
+package.json             скрипти dev / build / start / test, версія Node в engines
+render.yaml              опис сервісу для Render (Blueprint)
+vite.config.js           base: './' — відносні шляхи до файлів збірки
+server/
+├── server.js            Express: роздає dist/, SPA-фолбек, /healthz; порт PORT або 10000, 0.0.0.0
+└── server.test.js       тести сервера
+src/
+├── main.js              запуск застосунку
+├── core/
+│   ├── app.js           верхня панель, перемикання хаб ↔ гра, зірки, пряме посилання на задачу
+│   ├── gameRegistry.js  реєстр міні-ігор
+│   ├── sound.js         8-бітні звуки на Web Audio API + вимкнення звуку (localStorage)
+│   └── dom.js, storage.js, random.js, effects.js
+├── i18n/uk.js           усі видимі тексти (українською) і форми множини
+├── components/
+│   ├── Mascot/          піксельна Сова Цифринка з настроями й хмаринкою реплік
+│   ├── Vessel/          посудина з міткою: недолив, рівно, перелив
+│   ├── NumberPicker/    кнопки −/+, поле, повзунок, «Налити!»
+│   ├── TopBar/          «Меню», назва, зірки, «Звук / Тиша»
+│   └── PixelIcon/       піксельні карти → чіткий SVG, набір іконок
+├── screens/Hub/         картки ігор, вибір режиму, «Грати!»
+└── games/
+    ├── index.js         реєстрація активних і заблокованих ігор
+    └── longDivision/
+        ├── engine.js    чиста логіка: кроки, перевірка відповідей, генерація задач
+        ├── notation.js  запис у німецькому стилі (модель + рендер)
+        ├── LongDivisionGame.js  кроки гри, посудина, сова
+        └── *.test.js    тести
 ```
 
-```bash
+## Гра «Ділення в стовпчик»
+
+Кожен крок учень виконує сам і «наливає» відповідь у посудину:
+
+| Крок | Що означає посудина |
+|---|---|
+| Неповне ділене | мітка на рівні правильного числа |
+| Ділимо | посудина вміщує неповне ділене, кожна одиниця відповіді — ківш розміром із дільник |
+| Множимо | та сама посудина з поділками кратними дільнику |
+| Віднімаємо | ківш дільника: правильний залишок його ніколи не заповнює |
+| Зносимо цифру | мітка на рівні нового числа |
+| Остача (Rest) | ківш дільника: `0 ≤ Rest < дільник` |
+
+- Менше, ніж треба: рідина не доходить до мітки, сова каже «Спробуй ще!» і пояснює, чого бракує.
+- Більше: посудина переливається, сова каже «Спробуй ще!» і пояснює, що забагато.
+- Рівно: рідина до мітки, сова каже «Добре!», гра переходить до наступного кроку.
+
+Залишок, не менший за дільник, завжди відхиляється з підказкою, що дільник ще вміщується.
+Якщо цифра частки 0, кроки «множимо/віднімаємо» пропускаються, як на папері.
+
+Режими: «Без остачі», «З остачею», «Великі числа».
+Пряме посилання на задачу: `/?game=longDivision&mode=withRemainder&problem=17:5`.
+
+## Без JavaScript
+
+Гра працює лише з JavaScript. Якщо він вимкнений, `index.html` показує сторінку в тому ж
+піксельному стилі: що це за сайт, приклад запису `745 : 6 = 124 Rest 1` і прохання
+увімкнути JavaScript. Стилі заглушки вбудовані в `<noscript>` у `<head>`, шрифти
+підтягуються зі зібраного CSS, тож заглушка теж не потребує JavaScript.
+
+## Запуск
+
+Потрібен Node.js 20.19 або новіший.
+
+```
+npm install
 npm run dev
 ```
 
-Other scripts: `npm run build` builds a static site in `dist/` (it works from
-any sub-folder), `npm run preview` serves that build, and `npm test` runs the
-unit tests (Vitest).
-
-Direct link to a specific problem, for example for a lesson:
-`/?game=longDivision&mode=withRemainder&problem=17:5`
-(modes: `noRemainder`, `withRemainder`, `large`).
-
-## How the game works
-
-The learner solves each problem in German notation (`744 : 6 = 124`,
-`17 : 5 = 3 Rest 2`). Every sub-step is interactive:
-
-| Step | Ukrainian label | Vessel meaning |
-| --- | --- | --- |
-| First partial dividend | Неповне ділене | plain vessel, mark at the answer |
-| How many times? | Ділимо | vessel holds the partial dividend; each answer unit pours one *scoop* the size of the divisor |
-| Product to subtract | Множимо | same vessel, ticks at multiples of the divisor |
-| Difference | Віднімаємо | a scoop the size of the divisor: a valid remainder never fills it |
-| Bring down the next digit | Зносимо цифру | plain vessel |
-| Final remainder | Остача (Rest) | scoop of the divisor: `0 ≤ Rest < divisor` |
-
-Each submitted value is poured into the vessel:
-
-- **less** than needed: the liquid stops below the mark. The owl says
-  "Спробуй ще!" and explains what is missing.
-- **more** than needed: the vessel overflows and spills. The owl says
-  "Спробуй ще!" and explains the overflow.
-- **exact**: the liquid reaches the mark. The owl says "Добре!" and the game
-  moves to the next step.
-
-A remainder `≥ divisor` is always rejected, with a hint that the divisor still
-fits. When a quotient digit is 0, the multiply and subtract steps are skipped,
-as on paper: write 0 and bring down the next digit.
-
-## Structure
+Розробка з Vite (гаряче перезавантаження). Продакшн-варіант локально:
 
 ```
-src/
-  main.js                     entry point
-  core/
-    app.js                    shell: top bar, hub ↔ game screens, stars
-    gameRegistry.js           register/list mini-games
-    sound.js                  Web Audio 8-bit synth + mute (saved in localStorage)
-    dom.js, storage.js, random.js, effects.js
-  i18n/uk.js                  every visible string (Ukrainian) + plural helpers
-  components/
-    Mascot/                   pixel owl “Сова Цифринка” with moods + speech bubble
-    Vessel/                   vessel with target mark, fill, overflow/spill
-    NumberPicker/             −/+ buttons, numeric input, slider, “Налити!”
-    TopBar/                   menu button, title, stars, sound toggle
-    PixelIcon/                pixel-map → crisp SVG renderer + icon set
-  screens/Hub/                game cards, mode selector, “Грати!”
-  games/
-    index.js                  registers active + locked (coming soon) games
-    longDivision/
-      engine.js               pure logic: plan, steps, validation, generation
-      notation.js             German-style board model + renderer
-      LongDivisionGame.js     step state machine / UI controller
-      *.test.js               unit tests
+npm run build
+npm start
 ```
 
-## Adding a new mini-game
+Сайт відкривається на порту 10000 (інший порт: `PORT=4000 npm start`, у PowerShell:
+`$env:PORT=4000; npm start`).
 
-1. Create `src/games/<id>/index.js` that exports a definition:
+Тести: `npm test` (логіка ділення, запис, сервер).
+
+## Розгортання на Render
+
+Найпростіше: **New → Blueprint** і вибрати цей репозиторій, Render прочитає `render.yaml`.
+Або вручну **New → Web Service**:
+
+- Runtime: Node
+- Build command: `npm install --include=dev && npm run build`
+- Start command: `npm start`
+- Health check path: `/healthz`
+
+Що варто знати:
+
+- Порт береться з `PORT`, який задає Render (без нього 10000), сервер слухає `0.0.0.0`.
+- Версія Node береться з `engines` у `package.json`.
+- `--include=dev` потрібен, бо Vite — dev-залежність; без нього збірка впаде, якщо в
+  змінних середовища задано `NODE_ENV=production`.
+- Змінних середовища й секретів застосунок не потребує, бази даних немає. Зірки та
+  налаштування звуку зберігаються в браузері (localStorage).
+- Шляхи у збірці відносні (`./assets/...`), у коді немає `localhost`, тому сайт працює
+  за будь-якою адресою Render і на будь-якому пристрої.
+- Будь-яка адреса без розширення файлу віддає `index.html`, тож оновлення сторінки чи
+  пряме посилання не дає 404. Відсутні файли (`.js`, `.png`…) дають справжній 404.
+- Файли з `assets/` кешуються на рік (у назві є хеш), `index.html` не кешується, тож
+  після деплою відвідувачі одразу бачать нову версію.
+- На безкоштовному тарифі сервіс «засинає» без відвідувачів; перше відкриття після
+  паузи може тривати до хвилини.
+
+## Як додати нову міні-гру
+
+1. Створити `src/games/<id>/index.js`, що експортує опис:
    `{ id, title, description, icon, status: 'active', order, modes: [{ id, label, desc }], mount(container, { app, mode }) }`.
-   `mount` returns `{ destroy() }`. It can use `app.sound`, `app.addStars(n)`
-   and `app.showHub()`, plus the shared `Mascot`, `Vessel` and
-   `NumberPicker` components.
-2. Register it in `src/games/index.js`. If it replaces a "coming soon" slot,
-   remove that slot from the list.
-3. Put its texts in `src/i18n/uk.js`.
+   `mount` повертає `{ destroy() }` і може використовувати `app.sound`, `app.addStars(n)`,
+   `app.showHub()` та спільні компоненти `Mascot`, `Vessel`, `NumberPicker`.
+2. Зареєструвати її в `src/games/index.js` (і прибрати відповідний слот «Незабаром»).
+3. Тексти додати в `src/i18n/uk.js`.
 
-## Notes
+## Примітки
 
-- Fonts: *Press Start 2P* (headings, digits) and *Tiny5* (body text), both
-  bundled locally through `@fontsource`. Both cover Ukrainian letters
-  (І, Ї, Є, Ґ).
-- Problem generation checks every candidate with `isProblemValid`, which
-  checks quotient digits 0–9 and every remainder below the divisor. If no
-  valid candidate is found, it falls back to a known-good problem, so a
-  problem can never get stuck. The tests solve 3,000 generated problems per
-  mode.
-- `Rest` is kept as the remainder keyword (German notation, as specified).
-  The board explains it in Ukrainian: "Rest = остача".
+- Шрифти: Press Start 2P (заголовки, цифри) і Tiny5 (основний текст), обидва локально через
+  `@fontsource`, обидва мають українські літери (І, Ї, Є, Ґ).
+- Кожна згенерована задача перевіряється (`isProblemValid`), а в разі невдачі береться
+  запасна, тож гра ніколи не «застрягає». Тести розв'язують по 3000 задач кожного режиму.
+- `Rest` лишено як позначення остачі в німецькому записі, на дошці є пояснення «Rest = остача».

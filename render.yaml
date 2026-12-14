@@ -1,0 +1,11 @@
+# Render Blueprint: один вебсервіс Node, що збирає фронтенд і роздає його через Express.
+services:
+  - type: web
+    name: pixel-school
+    runtime: node
+    plan: free
+    # --include=dev: Vite потрібен для збірки, навіть якщо задано NODE_ENV=production
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true

@@ -8,14 +8,20 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "start": "node server/server.js",
     "test": "vitest run"
   },
   "dependencies": {
     "@fontsource/press-start-2p": "^5.3.1",
-    "@fontsource/tiny5": "^5.3.2"
+    "@fontsource/tiny5": "^5.3.2",
+    "express": "^4.22.3"
   },
   "devDependencies": {
     "vite": "^6.4.6",
     "vitest": "^3.2.7"
+  },
+  "main": "server/server.js",
+  "engines": {
+    "node": ">=20.19"
   }
 }

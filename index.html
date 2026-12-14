@@ -4,12 +4,156 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Піксельна школа — вчимося ділити в стовпчик, граючи." />
+    <meta name="theme-color" content="#1d1b3a" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Crect width='9' height='9' fill='%237b5cff'/%3E%3Crect x='4' y='1' width='2' height='2' fill='%23ffcc33'/%3E%3Crect x='1' y='4' width='7' height='1' fill='%23ffcc33'/%3E%3Crect x='4' y='6' width='2' height='2' fill='%23ffcc33'/%3E%3C/svg%3E" />
     <title>Піксельна школа</title>
+    <noscript>
+      <style>
+        /* Сторінка без JavaScript: ті самі кольори, піксельні рамки й шрифти, що й у грі */
+        body {
+          margin: 0;
+          font-family: 'Tiny5', 'Press Start 2P', monospace;
+          font-size: 22px;
+          line-height: 1.25;
+          color: #2a1b3d;
+          background: #1d1b3a radial-gradient(#ffffff55 1px, transparent 1.5px) 0 0 / 64px 64px;
+          -webkit-font-smoothing: none;
+        }
+        .ns-top {
+          padding: 14px 20px;
+          text-align: center;
+          background: #2b2858;
+          box-shadow: 0 4px 0 0 #000, 0 8px 0 0 #0004;
+        }
+        .ns-top h1 {
+          margin: 0;
+          font-family: 'Press Start 2P', monospace;
+          font-size: 16px;
+          color: #ffcc33;
+          text-shadow: 4px 4px 0 #000;
+        }
+        .ns-main {
+          max-width: 1080px;
+          margin: 0 auto;
+          padding: 28px 20px 48px;
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        @media (min-width: 900px) {
+          .ns-main { grid-template-columns: 1fr 1.4fr 1fr; align-items: start; }
+        }
+        .ns-panel {
+          margin: 4px;
+          padding: 18px 20px;
+          background: #fdf6e3;
+          box-shadow:
+            0 -4px 0 0 #2a1b3d, 0 4px 0 0 #2a1b3d, -4px 0 0 0 #2a1b3d, 4px 0 0 0 #2a1b3d,
+            inset -4px -4px 0 0 #f3e6c4, inset 4px 4px 0 0 #fff;
+        }
+        .ns-panel h2 {
+          margin: 0 0 12px;
+          font-family: 'Press Start 2P', monospace;
+          font-size: 12px;
+          line-height: 1.5;
+          color: #4b33b8;
+        }
+        .ns-panel p { margin: 0 0 10px; }
+        .ns-warning { grid-column: 1 / -1; background: #fff3b8; }
+        .ns-warning h2 { color: #e0475b; }
+        .ns-steps { margin: 0; padding-left: 28px; }
+        .ns-steps li { margin-bottom: 4px; }
+        .ns-board {
+          margin: 12px;
+          padding: 18px 20px 20px;
+          color: #f5f5e8;
+          background: #24543f radial-gradient(#ffffff0c 1px, transparent 1px) 0 0 / 8px 8px;
+          box-shadow: 0 0 0 8px #8a5a33, 0 0 0 12px #5b3a1f, inset 0 -8px 0 0 #173a2b;
+        }
+        .ns-board h2 {
+          margin: 0 0 14px;
+          font-family: 'Press Start 2P', monospace;
+          font-size: 10px;
+          color: #b8d8c4;
+        }
+        .ns-board pre {
+          margin: 0;
+          font-family: 'Press Start 2P', monospace;
+          font-size: min(16px, 3.6vw);
+          line-height: 2.1;
+          overflow-x: auto;
+        }
+        .ns-u { display: inline-block; line-height: 1.6; border-bottom: 4px solid #f5f5e8; }
+        .ns-m { color: #ffb3bd; }
+        .ns-op { color: #ffe59a; }
+        .ns-q { color: #b6ff9e; }
+        .ns-b { color: #9fe0ff; }
+        .ns-rest { color: #ffe59a; font-size: 0.75em; }
+        .ns-r { color: #ffb36b; }
+        .ns-note { margin: 14px 0 0; color: #ffe59a; font-size: 20px; }
+        .ns-owl { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+        .ns-owl svg { image-rendering: pixelated; }
+        .ns-bubble { position: relative; }
+        .ns-bubble b { display: block; font-family: 'Press Start 2P', monospace; font-size: 9px; color: #4b33b8; margin-bottom: 6px; }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="app">
-      <noscript>Для гри потрібно увімкнути JavaScript.</noscript>
+      <noscript>
+        <div class="ns">
+          <header class="ns-top"><h1>Піксельна школа</h1></header>
+          <main class="ns-main">
+            <section class="ns-panel ns-warning">
+              <h2>Увімкніть JavaScript, щоб грати</h2>
+              <p>
+                Інтерактивна гра «Ділення в стовпчик» працює лише з увімкненим JavaScript.
+                Увімкніть його в налаштуваннях браузера та оновіть сторінку — гра відкриється на
+                будь-якому комп’ютері, планшеті чи телефоні.
+              </p>
+            </section>
+
+            <section class="ns-panel">
+              <h2>Що це за сайт?</h2>
+              <p>
+                Піксельна школа — освітня гра в ретро-стилі. Перша міні-гра вчить ділити в
+                стовпчик так, як записують у німецьких школах (нім. Schriftliche Division): зі
+                знаком «:», знаком «=» та остачею «Rest».
+              </p>
+              <p>Кожен крок ти робиш сам і наповнюєш посудину до мітки:</p>
+              <ol class="ns-steps">
+                <li>Знаходиш перше неповне ділене.</li>
+                <li>Ділимо: скільки разів дільник уміщується?</li>
+                <li>Множимо: що віднімаємо?</li>
+                <li>Віднімаємо: залишок менший за дільник.</li>
+                <li>Зносимо наступну цифру.</li>
+                <li>Записуємо остачу — Rest.</li>
+              </ol>
+            </section>
+
+            <section class="ns-board" aria-label="Приклад: 745 : 6 = 124 Rest 1">
+              <h2>Приклад запису</h2>
+<pre aria-hidden="true"> 745 <span class="ns-op">:</span> 6 <span class="ns-op">=</span> <span class="ns-q">124</span> <span class="ns-rest">Rest</span> <span class="ns-r">1</span>
+<span class="ns-u"><span class="ns-m">-</span>6 </span>
+ 1<span class="ns-b">4</span>
+<span class="ns-u"><span class="ns-m">-</span>12</span>
+  2<span class="ns-b">5</span>
+ <span class="ns-u"><span class="ns-m">-</span>24</span>
+   <span class="ns-r">1</span></pre>
+              <p class="ns-note">Rest = остача. Вона завжди менша за дільник: 1 &lt; 6.</p>
+            </section>
+
+            <section class="ns-owl">
+              <div class="ns-panel ns-bubble">
+                <b>Сова Цифринка</b>
+                Привіт! Увімкни JavaScript — і будемо ділити разом. Добре відповіси — скажу «Добре!»,
+                помилишся — підкажу: «Спробуй ще!»
+              </div>
+              <svg viewBox="0 0 16 18" width="112" height="126" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="#2a1b3d"/><rect x="13" y="0" width="1" height="1" fill="#2a1b3d"/><rect x="1" y="1" width="1" height="1" fill="#2a1b3d"/><rect x="2" y="1" width="1" height="1" fill="#6b4428"/><rect x="3" y="1" width="1" height="1" fill="#2a1b3d"/><rect x="12" y="1" width="1" height="1" fill="#2a1b3d"/><rect x="13" y="1" width="1" height="1" fill="#6b4428"/><rect x="14" y="1" width="1" height="1" fill="#2a1b3d"/><rect x="1" y="2" width="1" height="1" fill="#2a1b3d"/><rect x="2" y="2" width="2" height="1" fill="#6b4428"/><rect x="4" y="2" width="8" height="1" fill="#2a1b3d"/><rect x="12" y="2" width="2" height="1" fill="#6b4428"/><rect x="14" y="2" width="1" height="1" fill="#2a1b3d"/><rect x="0" y="3" width="1" height="1" fill="#2a1b3d"/><rect x="1" y="3" width="14" height="1" fill="#9c6b45"/><rect x="15" y="3" width="1" height="1" fill="#2a1b3d"/><rect x="0" y="4" width="1" height="1" fill="#2a1b3d"/><rect x="1" y="4" width="2" height="1" fill="#9c6b45"/><rect x="3" y="4" width="4" height="1" fill="#f4e9d0"/><rect x="7" y="4" width="2" height="1" fill="#9c6b45"/><rect x="9" y="4" width="4" height="1" fill="#f4e9d0"/><rect x="13" y="4" width="2" height="1" fill="#9c6b45"/><rect x="15" y="4" width="1" height="1" fill="#2a1b3d"/><rect x="0" y="5" width="1" height="1" fill="#2a1b3d"/><rect x="1" y="5" width="1" height="1" fill="#9c6b45"/><rect x="2" y="5" width="1" height="1" fill="#f4e9d0"/><rect x="3" y="5" width="4" height="1" fill="#ffffff"/><rect x="7" y="5" width="2" height="1" fill="#f4e9d0"/><rect x="9" y="5" width="4" height="1" fill="#ffffff"/><rect x="13" y="5" width="1" height="1" fill="#f4e9d0"/><rect x="14" y="5" width="1" height="1" fill="#9c6b45"/><rect x="15" y="5" width="1" height="1" fill="#2a1b3d"/><rect x="0" y="6" width="1" height="1" fill="#2a1b3d"/><rect x="1" y="6" width="1" height="1" fill="#9c6b45"/><rect x="2" y="6" width="1" height="1" fill="#f4e9d0"/><rect x="3" y="6" width="1" height="1" fill="#ffffff"/><rect x="4" y="6" width="2" height="1" fill="#1b1b2f"/><rect x="6" y="6" width="1" height="1" fill="#ffffff"/><rect x="7" y="6" width="2" height="1" fill="#f4e9d0"/><rect x="9" y="6" width="1" height="1" fill="#ffffff"/><rect x="10" y="6" width="2" height="1" fill="#1b1b2f"/><rect x="12" y="6" width="1" height="1" fill="#ffffff"/><rect x="13" y="6" width="1" height="1" fill="#f4e9d0"/><rect x="14" y="6" width="1" height="1" fill="#9c6b45"/><rect x="15" y="6" width="1" height="1" fill="#2a1b3d"/><rect x="0" y="7" width="1" height="1" fill="#2a1b3d"/><rect x="1" y="7" width="1" height="1" fill="#9c6b45"/><rect x="2" y="7" width="1" height="1" fill="#f4e9d0"/><rect x="3" y="7" width="1" height="1" fill="#ffffff"/><rect x="4" y="7" width="2" height="1" fill="#1b1b2f"/><rect x="6" y="7" width="1" height="1" fill="#ffffff"/><rect x="7" y="7" width="2" height="1" fill="#f4e9d0"/><rect x="9" y="7" width="1" height="1" fill="#ffffff"/><rect x="10" y="7" width="2" height="1" fill="#1b1b2f"/><rect x="12" y="7" width="1" height="1" fill="#ffffff"/><rect x="13" y="7" width="1" height="1" fill="#f4e9d0"/><rect x="14" y="7" width="1" height="1" fill="#9c6b45"/><rect x="15" y="7" width="1" height="1" fill="#2a1b3d"/><rect x="0" y="8" width="1" height="1" fill="#2a1b3d"/><rect x="1" y="8" width="1" height="1" fill="#9c6b45"/><rect x="2" y="8" width="1" height="1" fill="#f4e9d0"/><rect x="3" y="8" width="4" height="1" fill="#ffffff"/><rect x="7" y="8" width="2" height="1" fill="#f4e9d0"/><rect x="9" y="8" width="4" height="1" fill="#ffffff"/><rect x="13" y="8" width="1" height="1" fill="#f4e9d0"/><rect x="14" y="8" width="1" height="1" fill="#9c6b45"/><rect x="15" y="8" width="1" height="1" fill="#2a1b3d"/><rect x="0" y="9" width="1" height="1" fill="#2a1b3d"/><rect x="1" y="9" width="2" height="1" fill="#9c6b45"/><rect x="3" y="9" width="4" height="1" fill="#f4e9d0"/><rect x="7" y="9" width="2" height="1" fill="#f7a531"/><rect x="9" y="9" width="4" height="1" fill="#f4e9d0"/><rect x="13" y="9" width="2" height="1" fill="#9c6b45"/><rect x="15" y="9" width="1" height="1" fill="#2a1b3d"/><rect x="0" y="10" width="1" height="1" fill="#2a1b3d"/><rect x="1" y="10" width="1" height="1" fill="#7a4e2f"/><rect x="2" y="10" width="5" height="1" fill="#9c6b45"/><rect x="7" y="10" width="2" height="1" fill="#d97a16"/><rect x="9" y="10" width="5" height="1" fill="#9c6b45"/><rect x="14" y="10" width="1" height="1" fill="#7a4e2f"/><rect x="15" y="10" width="1" height="1" fill="#2a1b3d"/><rect x="0" y="11" width="1" height="1" fill="#2a1b3d"/><rect x="1" y="11" width="2" height="1" fill="#7a4e2f"/><rect x="3" y="11" width="10" height="1" fill="#f2d6a2"/><rect x="13" y="11" width="2" height="1" fill="#7a4e2f"/><rect x="15" y="11" width="1" height="1" fill="#2a1b3d"/><rect x="0" y="12" width="1" height="1" fill="#2a1b3d"/><rect x="1" y="12" width="2" height="1" fill="#7a4e2f"/><rect x="3" y="12" width="1" height="1" fill="#f2d6a2"/><rect x="4" y="12" width="1" height="1" fill="#d9b37a"/><rect x="5" y="12" width="2" height="1" fill="#f2d6a2"/><rect x="7" y="12" width="1" height="1" fill="#d9b37a"/><rect x="8" y="12" width="2" height="1" fill="#f2d6a2"/><rect x="10" y="12" width="1" height="1" fill="#d9b37a"/><rect x="11" y="12" width="2" height="1" fill="#f2d6a2"/><rect x="13" y="12" width="2" height="1" fill="#7a4e2f"/><rect x="15" y="12" width="1" height="1" fill="#2a1b3d"/><rect x="0" y="13" width="1" height="1" fill="#2a1b3d"/><rect x="1" y="13" width="2" height="1" fill="#7a4e2f"/><rect x="3" y="13" width="2" height="1" fill="#f2d6a2"/><rect x="5" y="13" width="1" height="1" fill="#d9b37a"/><rect x="6" y="13" width="2" height="1" fill="#f2d6a2"/><rect x="8" y="13" width="1" height="1" fill="#d9b37a"/><rect x="9" y="13" width="2" height="1" fill="#f2d6a2"/><rect x="11" y="13" width="1" height="1" fill="#d9b37a"/><rect x="12" y="13" width="1" height="1" fill="#f2d6a2"/><rect x="13" y="13" width="2" height="1" fill="#7a4e2f"/><rect x="15" y="13" width="1" height="1" fill="#2a1b3d"/><rect x="1" y="14" width="1" height="1" fill="#2a1b3d"/><rect x="2" y="14" width="2" height="1" fill="#7a4e2f"/><rect x="4" y="14" width="8" height="1" fill="#f2d6a2"/><rect x="12" y="14" width="2" height="1" fill="#7a4e2f"/><rect x="14" y="14" width="1" height="1" fill="#2a1b3d"/><rect x="2" y="15" width="2" height="1" fill="#2a1b3d"/><rect x="4" y="15" width="8" height="1" fill="#9c6b45"/><rect x="12" y="15" width="2" height="1" fill="#2a1b3d"/><rect x="3" y="16" width="10" height="1" fill="#2a1b3d"/><rect x="4" y="17" width="2" height="1" fill="#f7a531"/><rect x="10" y="17" width="2" height="1" fill="#f7a531"/></svg>
+            </section>
+          </main>
+        </div>
+      </noscript>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>
