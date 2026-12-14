@@ -1,0 +1,235 @@
+.vessel {
+  --glass-w: 168px;
+  --inner-h: 200px;
+  --water: #3fa7f5;
+  --water-light: #8fd3ff;
+  --water-dark: #1f6fc0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+}
+.vessel-stage {
+  position: relative;
+  width: calc(var(--glass-w) + 120px);
+  height: calc(var(--inner-h) + 64px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 16px;
+}
+
+/* Скляна посудина з піксельними краями */
+.vessel-glass {
+  position: relative;
+  width: var(--glass-w);
+  height: var(--inner-h);
+  background:
+    linear-gradient(90deg, transparent 12px, #ffffff22 12px, #ffffff22 20px, transparent 20px),
+    #cfe9ff33;
+  box-shadow:
+    -8px 0 0 0 var(--ink),
+    8px 0 0 0 var(--ink),
+    0 8px 0 0 var(--ink),
+    -4px 4px 0 4px var(--ink);
+}
+.vessel-glass::before,
+.vessel-glass::after {
+  /* вінця: маленькі «губи» зверху */
+  content: '';
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 8px;
+  background: var(--ink);
+}
+.vessel-glass::before { left: -16px; }
+.vessel-glass::after { right: -16px; }
+
+.vessel-liquid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 24px, #ffffff1a 24px 28px),
+    var(--water);
+  transition: height var(--dur, 600ms) steps(14, end);
+}
+.vessel-liquid.no-anim { transition: none; }
+.vessel-liquid-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: var(--water-light);
+  box-shadow: 0 4px 0 0 var(--water-dark) inset;
+}
+.vessel-liquid[style*='height: 0px'] .vessel-liquid-top { display: none; }
+
+.vessel-ticks { position: absolute; inset: 0; pointer-events: none; }
+.vessel-tick {
+  position: absolute;
+  left: 0;
+  width: 16px;
+  height: 4px;
+  margin-bottom: -2px;
+  background: var(--ink);
+}
+.vessel-tick span {
+  position: absolute;
+  right: calc(100% + 18px);
+  top: -6px;
+  font-family: var(--font-title);
+  font-size: 9px;
+  color: var(--muted-ink);
+  white-space: nowrap;
+}
+
+/* Мітка-ціль */
+.vessel-mark {
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  height: 4px;
+  margin-bottom: -2px;
+  background: repeating-linear-gradient(90deg, var(--danger) 0 12px, transparent 12px 20px);
+  z-index: 3;
+}
+.vessel-mark-label {
+  position: absolute;
+  left: calc(100% + 6px);
+  top: -9px;
+  padding: 2px 4px;
+  font-size: 18px;
+  line-height: 1;
+  color: #fff;
+  background: var(--danger);
+  white-space: nowrap;
+}
+.vessel.is-exact .vessel-mark {
+  background: var(--success);
+  height: 8px;
+  margin-bottom: -4px;
+  animation: mark-flash 300ms steps(2) 4;
+}
+.vessel.is-exact .vessel-mark-label { background: var(--success); }
+
+.vessel-brim-label {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 18px;
+  color: var(--muted-ink);
+  white-space: nowrap;
+}
+
+/* Струмінь, що ллється згори */
+.vessel-stream {
+  position: absolute;
+  top: 26px;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 0;
+  background: repeating-linear-gradient(180deg, var(--water) 0 8px, var(--water-light) 8px 12px);
+  opacity: 0;
+  z-index: 4;
+}
+.vessel.is-pouring .vessel-stream {
+  opacity: 1;
+  height: calc(var(--inner-h) + 10px);
+  animation: stream-flow 200ms steps(2) infinite;
+}
+
+/* Перелив: краплі стікають по боках і утворюють калюжу */
+.vessel-spill {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.vessel-spill i {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--water);
+  opacity: 0;
+}
+.vessel.is-over .vessel-spill i {
+  animation: spill 900ms steps(9) calc(var(--i) * 70ms) 2 both;
+}
+.vessel-puddle {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 8px;
+  transform: translateX(-50%);
+  background: var(--water);
+  box-shadow: 0 -4px 0 -0px var(--water-light) inset;
+  transition: width 600ms steps(6);
+}
+.vessel.is-over .vessel-puddle { width: calc(var(--glass-w) + 100px); }
+.vessel.is-over .vessel-glass { animation: glass-wobble 300ms steps(4) 2; }
+
+.vessel-footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 34px;
+}
+.vessel-scoop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 20px;
+}
+.vessel-scoop[hidden] { display: none; }
+.vessel-readout {
+  min-width: 96px;
+  padding: 4px 10px;
+  font-family: var(--font-title);
+  font-size: 12px;
+  text-align: center;
+  background: var(--ink);
+  color: var(--water-light);
+}
+.vessel-status {
+  min-height: 22px;
+  font-size: 20px;
+  font-weight: bold;
+}
+.vessel.is-over .vessel-status { color: var(--danger); }
+.vessel.is-exact .vessel-status { color: var(--success-dark); }
+.vessel.is-under .vessel-status { color: var(--warning-dark); }
+
+@keyframes stream-flow {
+  from { background-position-y: 0; }
+  to { background-position-y: 12px; }
+}
+@keyframes spill {
+  0% { opacity: 1; transform: translate(calc(var(--side) * 76px), 0); }
+  30% { opacity: 1; transform: translate(calc(var(--side) * 100px), 12px); }
+  100% { opacity: 0.9; transform: translate(calc(var(--side) * (110px + var(--i) * 3px)), 210px); }
+}
+@keyframes mark-flash {
+  50% { opacity: 0.3; }
+}
+@keyframes glass-wobble {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vessel-liquid { transition: none; }
+  .vessel.is-over .vessel-spill i,
+  .vessel.is-exact .vessel-mark,
+  .vessel.is-over .vessel-glass,
+  .vessel.is-pouring .vessel-stream { animation: none; }
+}

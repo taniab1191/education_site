@@ -1,0 +1,21 @@
+{
+  "name": "pixel-school",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Піксельна школа — освітня гра в стилі ретро-піксель-арт. Перший режим: ділення в стовпчик.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/press-start-2p": "^5.3.1",
+    "@fontsource/tiny5": "^5.3.2"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}

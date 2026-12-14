@@ -1,0 +1,138 @@
+.mascot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.mascot-bubble {
+  position: relative;
+  width: 100%;
+  min-height: 112px;
+  padding: 10px 14px 12px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.mascot-bubble::after {
+  /* піксельний «хвостик» хмаринки */
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -16px;
+  width: 16px;
+  height: 12px;
+  margin-left: -8px;
+  background: var(--paper);
+  box-shadow:
+    -4px 0 0 0 var(--ink),
+    4px 0 0 0 var(--ink),
+    0 4px 0 0 var(--ink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.mascot-bubble.pop {
+  animation: bubble-pop 220ms steps(4) both;
+}
+.mascot-name {
+  font-family: var(--font-title);
+  font-size: 9px;
+  color: var(--accent-dark);
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+.mascot-bubble p {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.mascot-figure {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: owl-idle 1.6s steps(2) infinite;
+}
+.mascot-sprite {
+  position: relative;
+  z-index: 1;
+}
+.mascot-shadow {
+  width: 80px;
+  height: 8px;
+  margin-top: 2px;
+  background: rgba(0, 0, 0, 0.25);
+}
+.mascot-figure.is-happy {
+  animation: owl-jump 600ms steps(6) 2;
+}
+.mascot-figure.is-sad {
+  animation: owl-shake 420ms steps(6) 1;
+}
+.mascot-figure.is-think,
+.mascot-figure.is-point {
+  animation: owl-tilt 1.2s steps(3) infinite;
+}
+.mascot-figure.is-talk {
+  animation: owl-idle 0.5s steps(2) infinite;
+}
+
+.mascot-sparkles {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  z-index: 2;
+  pointer-events: none;
+}
+.sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  box-shadow: 0 0 0 2px #fff8;
+  animation: sparkle 700ms steps(7) var(--delay) both;
+}
+
+.is-compact .mascot-bubble {
+  min-height: 0;
+}
+
+@keyframes owl-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes owl-jump {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-24px); }
+  70% { transform: translateY(-8px); }
+}
+@keyframes owl-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(4px); }
+}
+@keyframes owl-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-6deg); }
+}
+@keyframes sparkle {
+  0% { transform: rotate(var(--a)) translateY(0) scale(0.5); opacity: 1; }
+  100% { transform: rotate(var(--a)) translateY(-90px) scale(1); opacity: 0; }
+}
+@keyframes bubble-pop {
+  0% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-figure,
+  .mascot-figure.is-happy,
+  .mascot-figure.is-sad,
+  .mascot-figure.is-think,
+  .mascot-figure.is-talk,
+  .mascot-bubble.pop,
+  .sparkle {
+    animation: none;
+  }
+}
